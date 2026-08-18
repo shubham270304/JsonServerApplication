@@ -1,0 +1,41 @@
+{
+  "companies": [
+    {
+      "id": "12",
+      "name": "Spotify",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Music Streaming\n2. Podcasts\n3. Audiobooks"
+    },
+    {
+      "id": "15",
+      "name": "PayPal",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Online Payments\n2. Wallet\n3. Business Payments"
+    },
+    {
+      "name": "Boat",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Headphones\n2. Earphones\n3. Speakers",
+      "id": "LxnvR8STvBw"
+    },
+    {
+      "name": "Lenvo",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Laptop\n2. Mouse\n3. Keyboard",
+      "id": "HgJnKyyu5ac"
+    },
+    {
+      "name": "Tata Steals",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Steel rods\n2. Aluminium",
+      "id": "0Um7YDgwYhM"
+    },
+    {
+      "name": "Lakme",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Lipstick\n2. powder\n3. facewash",
+      "id": "ypeIymzjZsU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
