@@ -12,13 +12,26 @@ qt_add_executable(appJsonServerApplication
     main.cpp
 )
 
+set_source_files_properties(Constants.qml PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+)
+
 qt_add_qml_module(appJsonServerApplication
     URI JsonServerApplication
+
     QML_FILES
         Main.qml
-        QML_FILES CompanyCard.qml
-        QML_FILES CompanyDetailsDialog.qml
-        QML_FILES AddCompanyDialog.qml
+        CompanyCard.qml
+        Constants.qml
+        CompanyDetailsDialog.qml
+        AddCompanyDialog.qml
+        Api.js
+
+    RESOURCES
+        images/refresh-button.png
+        images/color.png
+        images/plus.png
+        QML_FILES
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

@@ -1,15 +1,51 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "Api.js" as Api
 
 ApplicationWindow {
     id: root
     visible: true
-    width: 400
-    height: 700
+    width: Constants.windowWidth
+    height: Constants.windowHeight
     title: "Company Cards"
 
-    property bool darkTheme: false
+    property int themeIndex: 0
+
+    property var themes: [
+        {
+            name: "light",
+            background: "white",
+            header: "#1976D2",
+            card: "lightcoral",
+            footer: "white",
+            text: "black"
+        },
+        {
+            name: "dark",
+            background: "#202020",
+            header: "#111111",
+            card: "#333333",
+            footer: "black",
+            text: "white"
+        },
+        {
+            name: "pink",
+            background: "#FFF0F6",
+            header: "#D63384",
+            card: "#F8BBD0",
+            footer: "#FCE4EC",
+            text: "#4A1230"
+        },
+        {
+            name: "purple",
+            background: "#F3E5F5",
+            header: "#7B1FA2",
+            card: "#CE93D8",
+            footer: "#EDE7F6",
+            text: "#311B3F"
+        }
+    ]
 
     property string selectedCompanyName: ""
     property string selectedCompanyProducts: ""
@@ -18,91 +54,48 @@ ApplicationWindow {
     property int selectedCompanyIndex: -1
 
     background: Rectangle {
-        color: darkTheme ? "#202020" : "white"
+        color: root.themes[root.themeIndex].background
     }
 
-    // Add Company
     function addCompany(name, logo, products) {
-        var request = new XMLHttpRequest()
-
-        request.open("POST", "http://localhost:3000/companies")
-
-        request.setRequestHeader("Content-Type", "application/json")
-
-        var productList = products.split(",")
-        var formattedProducts = ""
-
-        for (var index = 0; index < productList.length; index++) {
-            formattedProducts += (index + 1) + ". " + productList[index].trim()
-
-            if (index < productList.length - 1) {
-                formattedProducts += "\n"
-            }
-        }
-
-        var company = {
-            name: name,
-            logo: logo,
-            products: formattedProducts
-        }
-
-        request.send(JSON.stringify(company))
+        Api.addCompany(name, logo, products, function() {
+            getCompanies()
+        })
     }
 
     AddCompanyDialog {
         id: addCompanyDialog
 
-        darkTheme: root.darkTheme
+        theme: root.themes[root.themeIndex]
 
         onAddClicked: function(name, logo, products) {
             addCompany(name, logo, products)
         }
     }
 
-    // Delete Company
     function deleteCompany() {
-        var request = new XMLHttpRequest()
-
-        request.open(
-            "DELETE",
-            "http://localhost:3000/companies/" + selectedCompanyId
-        )
-
-        request.send()
+        Api.deleteCompany(selectedCompanyId, function() {
+            companyModel.remove(selectedCompanyIndex)
+            companyDialog.close()
+        })
     }
 
-    // Get Companies
     function getCompanies() {
-        var request = new XMLHttpRequest()
+        Api.getCompanies(function(data) {
 
-        request.open("GET", "http://localhost:3000/companies")
+            companyModel.clear()
 
-        request.onreadystatechange = function() {
-            if (request.readyState === XMLHttpRequest.DONE) {
-
-                var data = JSON.parse(request.responseText)
-
-                companyModel.clear()
-
-                for (var index = 0; index < data.length; index++) {
-                    companyModel.append({
-                        name: data[index].name,
-                        logo: data[index].logo,
-                        products: data[index].products,
-                        id: data[index].id
-                    })
-                }
+            for (var index = 0; index < data.length; index++) {
+                companyModel.append({
+                    name: data[index].name,
+                    logo: data[index].logo,
+                    products: data[index].products,
+                    id: data[index].id
+                })
             }
-        }
-
-        request.send()
+        })
     }
 
-    Component.onCompleted: {
-        getCompanies()
-    }
-
-    // Company Details Dialog
     CompanyDetailsDialog {
         id: companyDialog
 
@@ -111,49 +104,81 @@ ApplicationWindow {
         companyLogo: selectedCompanyLogo
         companyId: selectedCompanyId
         companyIndex: selectedCompanyIndex
-        darkTheme: root.darkTheme
+
+        theme: root.themes[root.themeIndex]
 
         onRemoveClicked: {
             deleteCompany()
             companyModel.remove(selectedCompanyIndex)
             close()
         }
+        onProductsEdited: function(companyId, products) {
+            Api.updateCompanyProducts(companyId, products, function() {
+                getCompanies()
+                companyDialog.close()
+            })
+        }
     }
 
-    // List Model
     ListModel {
         id: companyModel
     }
 
-    // Header
     header: Rectangle {
-        height: 90
-        color: darkTheme ? "#111111" : "#1976D2"
+        height: Constants.headerHeight
+        color: root.themes[root.themeIndex].header
 
         Text {
             id: headerText
             anchors.centerIn: parent
 
             text: "Company from JSON Server"
-            color: "white"
+            color: root.themes[root.themeIndex].text
             font.bold: true
-            font.pixelSize: 22
+            font.pixelSize: parent.width < Constants.smallWindowWidth
+                            ? Constants.smallHeaderFontSize
+                            : Constants.headerFontSize
+        }
+
+        Button {
+            id: refreshButton
+
+            width: Constants.refreshButtonSize
+            height: Constants.refreshButtonSize
+
+            anchors.right: parent.right
+            anchors.rightMargin: Constants.refreshButtonRightMargin
+            anchors.verticalCenter: parent.verticalCenter
+
+            onClicked: {
+                getCompanies()
+            }
+
+            background: Rectangle {
+                color: "transparent"
+            }
+
+            contentItem: Image {
+                source: "qrc:/qt/qml/JsonServerApplication/images/refresh-button.png"
+                fillMode: Image.PreserveAspectFit
+            }
         }
     }
 
-    // Main Content
     ListView {
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: Constants.listViewMargin
 
         model: companyModel
-        spacing: 10
+        spacing: Constants.listViewSpacing
 
         delegate: CompanyCard {
             width: ListView.view.width
+
             companyName: name
             companyLogo: logo
-            darkTheme: root.darkTheme
+
+            theme: root.themes[root.themeIndex]
 
             onCardClicked: {
                 selectedCompanyName = name
@@ -167,48 +192,57 @@ ApplicationWindow {
         }
     }
 
-    // Footer
     footer: Rectangle {
-        height: 80
-        color: darkTheme ? "black" : "white"
+        height: Constants.footerHeight
+        color: root.themes[root.themeIndex].footer
 
         Row {
             anchors.centerIn: parent
-            spacing: 20
+            spacing: Constants.footerSpacing
 
             Button {
                 id: addButton
-                width: 120
-                height: 50
-                text: "Add"
+
+                width: Constants.footerButtonWidth
+                height: Constants.footerButtonHeight
 
                 onClicked: {
-
                     addCompanyDialog.open()
                 }
-            }
 
-            Button {
-                id: refreshButton
-                width: 120
-                height: 50
-                text: "Refresh"
+                background: Rectangle {
+                    color: "transparent"
+                }
 
-                onClicked: {
-                    getCompanies()
+                contentItem: Image {
+                    source: "qrc:/qt/qml/JsonServerApplication/images/plus.png"
+                    fillMode: Image.PreserveAspectFit
                 }
             }
 
             Button {
                 id: themeButton
-                width: 100
-                height: 50
-                text: "Theme"
+
+                width: Constants.footerButtonWidth
+                height: Constants.footerButtonHeight
 
                 onClicked: {
-                     root.darkTheme = !root.darkTheme
+                    root.themeIndex =
+                            (root.themeIndex + 1) % root.themes.length
+                }
+
+                background: Rectangle {
+                    color: "transparent"
+                }
+
+                contentItem: Image {
+                    source: "qrc:/qt/qml/JsonServerApplication/images/color.png"
+                    fillMode: Image.PreserveAspectFit
                 }
             }
         }
+    }
+    Component.onCompleted: {
+        getCompanies()
     }
 }

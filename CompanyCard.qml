@@ -4,22 +4,21 @@ import QtQuick.Controls
 Rectangle {
     property string companyName: ""
     property string companyLogo: ""
-    property bool darkTheme: false
+    property var theme: ({})
 
     signal cardClicked()
 
+    height: Constants.cardHeight
+    radius: Constants.cardRadius
 
-    height: 120
-    radius: 10
-
-    color: darkTheme ? "#333333" : "lightcoral"
+    color: theme.card
 
     Image {
-        width: 70
-        height: 70
+        width: Constants.cardImageSize
+        height: Constants.cardImageSize
 
         anchors.left: parent.left
-        anchors.leftMargin: 20
+        anchors.leftMargin: Constants.cardImageLeftMargin
         anchors.verticalCenter: parent.verticalCenter
 
         source: companyLogo
@@ -30,10 +29,10 @@ Rectangle {
         anchors.centerIn: parent
 
         text: companyName
-        color: darkTheme ? "white" : "black"
+        color: theme.text
 
         font.bold: true
-        font.pixelSize: 22
+        font.pixelSize: Constants.cardFontSize
     }
 
     MouseArea {

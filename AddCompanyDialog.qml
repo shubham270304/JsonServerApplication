@@ -2,43 +2,43 @@ import QtQuick
 import QtQuick.Controls
 
 Dialog {
-    property bool darkTheme: false
+    property var theme: ({})
 
     signal addClicked(string name, string logo, string products)
 
-    width: 350
-    height: 330
+    width: Constants.addDialogWidth
+    height: Constants.addDialogHeight
 
     anchors.centerIn: parent
     modal: true
     title: "Add Company"
 
     background: Rectangle {
-        color: darkTheme ? "#303030" : "#f5f5f5"
-        radius: 12
+        color: theme.background
+        radius: Constants.addDialogRadius
         border.width: 1
-        border.color: darkTheme ? "#555555" : "#cccccc"
+        border.color: theme.text
     }
 
     Column {
         anchors.fill: parent
-        anchors.margins: 25
-        spacing: 12
+        anchors.margins: Constants.addDialogMargin
+        spacing: Constants.addDialogSpacing
 
         TextField {
             id: nameField
 
             width: parent.width
-            height: 40
+            height: Constants.inputHeight
 
             placeholderText: "Company Name"
 
-            color: darkTheme ? "white" : "black"
-            placeholderTextColor: darkTheme ? "lightgray" : "gray"
+            color: theme.text
+            placeholderTextColor: theme.text
 
             background: Rectangle {
-                color: darkTheme ? "#404040" : "white"
-                border.color: darkTheme ? "#666666" : "#cccccc"
+                color: theme.card
+                border.color: theme.text
             }
         }
 
@@ -46,16 +46,16 @@ Dialog {
             id: logoField
 
             width: parent.width
-            height: 40
+            height: Constants.inputHeight
 
             placeholderText: "Logo URL"
 
-            color: darkTheme ? "white" : "black"
-            placeholderTextColor: darkTheme ? "lightgray" : "gray"
+            color: theme.text
+            placeholderTextColor: theme.text
 
             background: Rectangle {
-                color: darkTheme ? "#404040" : "white"
-                border.color: darkTheme ? "#666666" : "#cccccc"
+                color: theme.card
+                border.color: theme.text
             }
         }
 
@@ -63,16 +63,16 @@ Dialog {
             id: productsField
 
             width: parent.width
-            height: 40
+            height: Constants.inputHeight
 
             placeholderText: "Products split in( , )"
 
-            color: darkTheme ? "white" : "black"
-            placeholderTextColor: darkTheme ? "lightgray" : "gray"
+            color: theme.text
+            placeholderTextColor: theme.text
 
             background: Rectangle {
-                color: darkTheme ? "#404040" : "white"
-                border.color: darkTheme ? "#666666" : "#cccccc"
+                color: theme.card
+                border.color: theme.text
             }
         }
 
@@ -84,15 +84,15 @@ Dialog {
             text: "Please fill all the fields"
             color: "#d9534f"
 
-            font.pixelSize: 14
+            font.pixelSize: Constants.errorFontSize
             horizontalAlignment: Text.AlignHCenter
 
             visible: false
         }
 
         Button {
-            width: 100
-            height: 40
+            width: Constants.addButtonWidth
+            height: Constants.addButtonHeight
 
             anchors.horizontalCenter: parent.horizontalCenter
 
