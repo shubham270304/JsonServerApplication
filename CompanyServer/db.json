@@ -1,0 +1,71 @@
+{
+  "companies": [
+    {
+      "name": "Google",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Search\n2. Android\n3. Google Cloud",
+      "id": "4"
+    },
+    {
+      "name": "Samsung",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Galaxy Phones\n",
+      "id": "6"
+    },
+    {
+      "name": "NVIDIA",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. GPUs\n",
+      "id": "8"
+    },
+    {
+      "name": "Sony",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. PlayStation\n2. Cameras\n3. TVs",
+      "id": "11"
+    },
+    {
+      "name": "Spotify",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Music Streaming\n2. Podcasts\n3. Audiobooks",
+      "id": "12"
+    },
+    {
+      "name": "Airbnb",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Stays\n2. Experiences\n3. Travel Services",
+      "id": "14"
+    },
+    {
+      "name": "PayPal",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Online Payments\n2. Wallet\n3. Business Payments",
+      "id": "15"
+    },
+    {
+      "name": "Boat",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Headphones\n2. Earphones\n3. Speakers",
+      "id": "17"
+    },
+    {
+      "name": "Blnikit",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. Plastic\n2. Book",
+      "id": "B8jLFwdJlmQ"
+    },
+    {
+      "name": "Swiggy",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. same\n2. as above",
+      "id": "LkJtq6q8g8c"
+    },
+    {
+      "name": "Nike",
+      "logo": "https://picsum.photos/200/300",
+      "products": "1. shoes\n2. cap",
+      "id": "4tJM2NvaUlQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
